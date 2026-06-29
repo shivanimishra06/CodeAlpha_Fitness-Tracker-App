@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reports</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>🏃 Fitness App</h2>
+
+    <a href="index.html">📊 Dashboard</a>
+    <a href="add.html">➕ Add Workout</a>
+    <a href="profile.html">👤 Profile</a>
+    <a href="reports.html">📈 Reports</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <h1>Weekly Reports</h1>
+
+    <!-- STATS -->
+    <div class="card">
+        <h3>Total Steps</h3>
+        <h2 id="steps">0</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Calories</h3>
+        <h2 id="calories">0</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Duration</h3>
+        <h2 id="duration">0 min</h2>
+    </div>
+
+    <!-- CHART -->
+    <div class="card">
+        <h3>Progress Chart</h3>
+        <canvas id="chart"></canvas>
+    </div>
+
+</div>
+
+<!-- CHART JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- APP JS -->
+<script src="app.js"></script>
+
+<!-- REPORT LOGIC -->
+<script>
+function loadReports() {
+
+    let user = getCurrentUser();
+    if (!user) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    let workouts = getWorkouts().filter(w => w.userId === user.id);
+
+    let steps = 0;
+    let calories = 0;
+    let duration = 0;
+
+    workouts.forEach(w => {
+        steps += w.steps;
+        calories += w.calories;
+        duration += w.duration;
+    });
+
+    document.getElementById("steps").innerText = steps;
+    document.getElementById("calories").innerText = calories;
+    document.getElementById("duration").innerText = duration;
+
+    let ctx = document.getElementById("chart");
+
+    if (ctx) {
+        new Chart(ctx, {
+            type: "line",
+            data: {
+                labels: workouts.map(w => w.date),
+                datasets: [{
+                    label: "Steps Progress",
+                    data: workouts.map(w => w.steps),
+                    borderColor: "#3b82f6",
+                    backgroundColor: "rgba(59,130,246,0.2)",
+                    tension: 0.4
+                }]
+            }
+        });
+    }
+}
+
+loadReports();
+</script>
+
+</body>
+</html>

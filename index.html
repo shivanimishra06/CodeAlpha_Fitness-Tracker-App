@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fitness Tracker Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>🏃 Fitness App</h2>
+
+    <a href="index.html">📊 Dashboard</a>
+    <a href="add.html">➕ Add Workout</a>
+    <a href="profile.html">👤 Profile</a>
+    <a href="reports.html">📈 Reports</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <h1>Dashboard</h1>
+
+    <!-- STATS CARDS -->
+    <div class="card">
+        <h3>Total Steps</h3>
+        <h2 id="stepsTotal">0</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Calories</h3>
+        <h2 id="caloriesTotal">0</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Duration</h3>
+        <h2 id="durationTotal">0 min</h2>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="card">
+        <h3>Daily Goal</h3>
+        <progress id="stepProgress" value="0" max="10000"></progress>
+        <p><span id="progressText">0</span> / 10000 steps</p>
+    </div>
+
+    <!-- CHART -->
+    <div class="card">
+        <h3>Weekly Progress</h3>
+        <canvas id="myChart"></canvas>
+    </div>
+
+    <!-- TABLE -->
+    <div class="card">
+        <h3>Workout History</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Exercise</th>
+                    <th>Steps</th>
+                    <th>Duration</th>
+                    <th>Calories</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="historyTable"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- CHART JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- APP JS -->
+<script src="app.js"></script>
+
+</body>
+</html>
